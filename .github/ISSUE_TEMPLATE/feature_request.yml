@@ -5,12 +5,14 @@ body:
   - type: markdown
     attributes:
       value: |
-        Please search existing issues first. Describe the user need and desired outcome. Do not include private Salesforce data or credentials.
-  - type: input
+        Please search existing issues first. Describe the user need and desired outcome. Do not include private Salesforce data, credentials, tokens, or Marketplace confirmation stamps.
+  - type: dropdown
     id: product
     attributes:
       label: Product
-      placeholder: Salesforce Data Source for JetBrains IDEs
+      description: Select the product. Do not include connection details.
+      options:
+        - SOQL Data Source for Salesforce
     validations:
       required: true
   - type: textarea
@@ -48,12 +50,15 @@ body:
   - type: dropdown
     id: affected-workflow
     attributes:
-      label: Would this change affect read-only queries, schema browsing, or SOQL authoring?
+      label: Which workflows would this change affect?
       multiple: true
       options:
         - Read-only queries
         - Schema browsing
         - SOQL authoring
+        - Grid DML (editing records)
+        - Bulk API 2.0 CSV export
+        - Freemium licensing
         - None of these
     validations:
       required: false
@@ -62,5 +67,5 @@ body:
     attributes:
       label: Sanitized examples
       options:
-        - label: I confirm that any examples and screenshots are sanitized.
+        - label: I confirm that any examples and screenshots are sanitized and contain no tokens, confirmation stamps, or private org data.
           required: true

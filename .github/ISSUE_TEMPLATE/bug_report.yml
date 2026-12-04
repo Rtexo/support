@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Please search existing issues first. This form is public. Never include credentials, tokens, auth URLs, private keys, customer data, or unredacted logs. Read the safe-reporting guidance at https://rtexo.com/ before posting.
+        Please search existing issues first. This form is public. Never include credentials, tokens, auth URLs, Marketplace confirmation stamps, SOAP envelopes, Bulk API 2.0 CSV exports, private keys, customer data, or unredacted logs. Read the safe-reporting guidance at https://rtexo.com/ before posting.
   - type: dropdown
     id: product
     attributes:
@@ -15,18 +15,33 @@ body:
         - SOQL Data Source for Salesforce
     validations:
       required: true
+  - type: dropdown
+    id: feature-area
+    attributes:
+      label: Feature area
+      description: Select the area closest to the problem.
+      options:
+        - Connection & SF CLI authentication
+        - Schema tree & metadata
+        - SOQL query, completion & result grid
+        - Grid DML (Create / Update / Delete)
+        - Bulk API 2.0 CSV export
+        - Freemium licensing & trial activation
+        - Other
+    validations:
+      required: false
   - type: input
     id: plugin-version
     attributes:
       label: Plugin version
-      placeholder: For example, 1.2.3
+      placeholder: For example, 1.0.0
     validations:
       required: true
   - type: input
     id: ide-version
     attributes:
       label: IDE and version
-      placeholder: For example, DataGrip 2026.2
+      placeholder: For example, DataGrip 2026.3 or IntelliJ IDEA 2026.3
     validations:
       required: true
   - type: input
@@ -76,7 +91,7 @@ body:
     id: logs
     attributes:
       label: Relevant redacted logs
-      description: Remove tokens, usernames, org identifiers, record data, and other private details before sharing.
+      description: Remove tokens, Marketplace confirmation stamps, SOAP envelopes, Bulk API 2.0 CSV rows, usernames, org identifiers, record data, and other private details before sharing.
     validations:
       required: false
   - type: dropdown
@@ -97,5 +112,5 @@ body:
     attributes:
       label: Safe public report confirmation
       options:
-        - label: I confirm this public report contains no access token, refresh token, session ID, password, auth URL, private key, organization identifier, real customer data, or unredacted log.
+        - label: I confirm this public report contains no access token, refresh token, session ID, password, auth URL, Marketplace confirmation stamp, SOAP envelope, Bulk API 2.0 CSV export, private key, organization identifier, real customer data, or unredacted log.
           required: true
